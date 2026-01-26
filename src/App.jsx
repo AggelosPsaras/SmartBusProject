@@ -1,24 +1,60 @@
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import { useState } from 'react';
+import { BrowserRouter as Router, Routes, Route, Link, Navigate } from 'react-router-dom';
 import TouristDashboard from './TouristDashboard';
 import CoffeeOrder from './CoffeeOrder';
 import DriverDashboard from './DriverDashboard';
 import VacuumControl from './VacuumControl';
+import Login from './Login'; // Import το νέο αρχείο
 
 function App() {
+  // State: 'null' (δεν έχει μπει), 'passenger' ή 'admin'
+  const [userRole, setUserRole] = useState(null);
+
+  // Αν δεν έχει συνδεθεί κανείς, δείξε την οθόνη Login
+  if (!userRole) {
+    return <Login onLogin={(role) => setUserRole(role)} />;
+  }
+
+  // Λειτουργία Logout
+  const handleLogout = () => {
+    setUserRole(null);
+  };
+
   return (
     <Router>
       <nav style={styles.nav}>
-        <Link to="/" style={styles.link}>📱 Οθόνη Επιβάτη</Link>
-        <Link to="/driver" style={styles.link}>👨‍✈️ Οδηγός</Link>
-        <Link to="/vacuum" style={styles.link}>🧹 Σκούπα</Link>
+        {/* Κουμπιά που βλέπουν ΟΛΟΙ */}
+        <Link to="/" style={styles.link}>📱 Home</Link>
+        
+        {/* Κουμπιά που βλέπει ΜΟΝΟ ο ADMIN (Οδηγός) */}
+        {userRole === 'admin' && (
+          <>
+            <Link to="/driver" style={{...styles.link, color: '#f1c40f'}}>👨‍✈️ Οδηγός</Link>
+            <Link to="/vacuum" style={{...styles.link, color: '#f1c40f'}}>🧹 Σκούπα</Link>
+          </>
+        )}
+
+        {/* Κουμπί Εξόδου (Δεξιά μεριά) */}
+        <button onClick={handleLogout} style={styles.logoutBtn}>
+          🚪 Έξοδος ({userRole === 'admin' ? 'Οδηγός' : 'Επιβάτης'})
+        </button>
       </nav>
 
       <div style={styles.container}>
         <Routes>
-          <Route path="/" element={<TouristDashboard />} />         
-          <Route path="/coffee" element={<CoffeeOrder />} />         
-          <Route path="/driver" element={<DriverDashboard />} />
-          <Route path="/vacuum" element={<VacuumControl />} />
+          {/* ΟΛΟΙ έχουν πρόσβαση στο Tablet του Επιβάτη */}
+          <Route path="/" element={<TouristDashboard />} />
+          <Route path="/coffee" element={<CoffeeOrder />} />
+          
+          {/* Προστασία Διαδρομών: Αν μπει επιβάτης και γράψει /driver στο URL, τον πετάει έξω */}
+          <Route 
+            path="/driver" 
+            element={userRole === 'admin' ? <DriverDashboard /> : <Navigate to="/" />} 
+          />
+          <Route 
+            path="/vacuum" 
+            element={userRole === 'admin' ? <VacuumControl /> : <Navigate to="/" />} 
+          />
         </Routes>
       </div>
     </Router>
@@ -28,7 +64,8 @@ function App() {
 const styles = {
   nav: {
     display: 'flex',
-    justifyContent: 'center',
+    justifyContent: 'center', // Κεντράρισμα των Links
+    alignItems: 'center',
     gap: '30px',
     background: '#2c3e50',
     padding: '15px',
@@ -44,6 +81,17 @@ const styles = {
     fontWeight: 'bold',
     fontFamily: '"Poppins", sans-serif',
     textTransform: 'uppercase'
+  },
+  logoutBtn: {
+    position: 'absolute', // Το βάζουμε τέρμα δεξιά
+    right: '20px',
+    background: '#c0392b',
+    color: 'white',
+    border: 'none',
+    padding: '8px 15px',
+    borderRadius: '5px',
+    cursor: 'pointer',
+    fontWeight: 'bold'
   },
   container: {
     minHeight: '100vh',
