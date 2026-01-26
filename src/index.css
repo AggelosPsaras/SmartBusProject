@@ -1,0 +1,165 @@
+/* --- Γενικές Ρυθμίσεις (Global Styles) --- */
+:root {
+  --primary-color: #e74c3c; /* Το κόκκινο του λεωφορείου */
+  --secondary-color: #2c3e50; /* Σκούρο μπλε για τον οδηγό */
+  --accent-color: #f39c12; /* Πορτοκαλί για ειδοποιήσεις/καφέ */
+  --bg-color: #ecf0f1; /* Απαλό γκρι φόντο */
+  --text-color: #333;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  color: var(--secondary-color);
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.1s, background-color 0.2s;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* --- Styles για την Παραγγελία Καφέ (CoffeeOrder.jsx) --- */
+.step-container {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  animation: fadeIn 0.5s ease-in;
+}
+
+.grid-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.grid-buttons button {
+  background-color: white;
+  border: 2px solid var(--secondary-color);
+  color: var(--secondary-color);
+  padding: 15px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.grid-buttons button:hover {
+  background-color: var(--secondary-color);
+  color: white;
+}
+
+.voice-btn {
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 25px;
+  font-weight: bold;
+  width: 100%;
+  margin-top: 15px;
+}
+
+.summary-card {
+  background: white;
+  border-left: 5px solid var(--primary-color);
+  padding: 20px;
+  border-radius: 8px;
+  text-align: left;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.pay-btn {
+  background-color: #27ae60; /* Πράσινο για πληρωμή */
+  color: white;
+  border: none;
+  padding: 15px;
+  width: 100%;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  margin-top: 20px;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: #7f8c8d;
+  text-decoration: underline;
+  margin-top: 10px;
+}
+
+/* Animation για ομαλή εμφάνιση */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Styles για τα Σενάρια (Scenarios) --- */
+.scenarios-container {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.scenario-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap; /* Για να χωράνε σε κινητά */
+}
+
+.scenario-btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.scenario-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Διαφορετικά χρώματα για κάθε σενάριο */
+.scenario-btn.full {
+  background-color: #8e44ad; /* Μωβ για Deep Clean */
+}
+
+.scenario-btn.quick {
+  background-color: #e67e22; /* Πορτοκαλί για Quick */
+}
+
+.scenario-btn.reset {
+  background-color: #7f8c8d; /* Γκρι για Reset */
+}
+
+/* Νέο χρώμα για το κουμπί Σάρωσης (AI) */
+.scenario-btn.scan {
+  background-color: #3498db; /* Μπλε */
+}
+
+/* Animation για όταν βρίσκει αντικείμενο */
+@keyframes pulse-red {
+  0% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(231, 76, 60, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0); }
+}
