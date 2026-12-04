@@ -1,16 +1,69 @@
-# React + Vite
+# Smart City Bus System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web prototype of the onboard software for a smart tourist bus in Athens. The app has two roles: **passengers**, who use an in-seat tablet, and **drivers**, who control the vehicle and its systems from a dashboard.
 
-Currently, two official plugins are available:
+> This is a front-end prototype. Vehicle data, GPS, payments and partner shops are simulated.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+### Passenger
+- **Tablet home screen:** welcome header with connection status and weather
+- **Driver's view:** simulated live feed of the road ahead
+- **GPS tour guide:** list of nearby landmarks (Parthenon, Panathenaic Stadium, National Garden) with distance and a detail view for each
+- **Onboard ordering:** pick a partner coffee shop, browse the menu, customise drinks, manage a cart and pay. The order is delivered at an upcoming bus stop.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Driver (PIN protected)
+- **Driving simulation:** hold-to-press accelerator and brake with simple physics (acceleration, braking, friction, 0–120 km/h) and a live speedometer
+- **Safety rules:** the bus won't move with the doors open, and the doors won't open while it's moving
+- **Roof and solar panel control:** opening roof with a rain warning, and solar energy readout
+- **Climate control:** cabin temperature adjustment
+- **Cleaning robot:** seat-by-seat vacuum control for 12 seats, with a lost-item scenario that finds a hidden object (e.g. a wallet or passport) during cleaning
 
-## Expanding the ESLint configuration
+### Access control
+- Role selection at launch, with a PIN screen for the driver
+- Protected routes: passengers who navigate to `/driver` or `/vacuum` are redirected to the home screen
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Tech Stack
+
+- **React 19** with hooks (`useState`, `useEffect`)
+- **React Router 7** for routing and route protection
+- **Vite** for development and builds
+- **ESLint** for linting
+
+## Getting Started
+
+```bash
+git clone https://github.com/AggelosPsaras/SmartBusProject.git
+cd SmartBusProject
+npm install
+npm run dev
+```
+
+Open the local URL that Vite prints (usually `http://localhost:5173`).
+
+**Demo access:** choose *Passenger*, or choose *Driver* and enter PIN `1234`.
+
+### Production build
+
+```bash
+npm run build
+npm run preview
+```
+
+## Project Structure
+
+```
+src/
+├── App.jsx               # Routing, navigation and role-based access
+├── Login.jsx             # Role selection and driver PIN
+├── TouristDashboard.jsx  # Passenger tablet: view, tour guide, ordering entry
+├── CoffeeOrder.jsx       # Multi-step ordering and checkout flow
+├── DriverDashboard.jsx   # Driving simulation, doors, roof, solar, climate
+├── VacuumControl.jsx     # Cleaning robot and lost-item detection
+└── main.jsx              # Entry point
+```
+
+## Author
+
+**Aggelos Psaras**, Department of Informatics, University of Piraeus  
+GitHub: [@AggelosPsaras](https://github.com/AggelosPsaras)
